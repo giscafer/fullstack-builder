@@ -1,9 +1,9 @@
 export const SITE = {
   name: "全栈Builder",
   englishName: "FULLSTACK BUILDER",
-  tagline: "Agent 工程与架构面试手册",
+  tagline: "Agent 工程与架构自测手册",
   description:
-    "《全栈Builder》是一本可交互的开源电子书：从 Agent Loop、Tool Calling、LangChain、LangGraph、Deep Agents、Memory 到 MCP、沙箱与权限边界，带你建立可以面试 Agent 全栈开发与 AI 应用架构师的完整知识体系。",
+    "《全栈Builder》是一本可交互的开源电子书：从 Agent Loop、Tool Calling、LangChain、LangGraph、Deep Agents、Memory 到 MCP、沙箱与权限边界，带你建立从 Agent 全栈开发到 AI 应用架构的完整知识体系，并用自测与交互实验检验掌握程度。",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fullstack-builder.vercel.app",
   github: "https://github.com/giscafer/fullstack-builder",
   author: "giscafer",

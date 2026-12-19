@@ -64,7 +64,7 @@ export const metadata: Metadata = {
         url: SITE.ogImage,
         width: 1200,
         height: 630,
-        alt: "《全栈Builder》Agent 工程与架构面试手册",
+        alt: "《全栈Builder》Agent 工程与架构自测手册",
       },
     ],
   },

@@ -1,6 +1,6 @@
 # 全栈Builder
 
-**Agent 工程与架构面试手册**，一本可交互的开源电子书。
+**Agent 工程与架构自测手册**，一本可交互的开源电子书。
 
 [GitHub 仓库](https://github.com/giscafer/fullstack-builder) · [课程原页](https://www.deeplearning.ai/courses/agent-harness-engineering) · [问题反馈](https://github.com/giscafer/fullstack-builder/issues)
 
@@ -12,7 +12,7 @@
 
 《全栈Builder》关注一个问题：怎样把模型的判断，做成可执行、可验证、可撤回、可运营的系统。
 
-它按“面试能用、工作能做”的标准组织内容，覆盖：
+它按“学完能用、工作能做”的标准组织内容，覆盖：
 
 - Agent 开发技术栈：LangChain 1.x、LangGraph 1.x、Deep Agents、OpenWorker、OpenAI Agents SDK、Claude Agent SDK
 - DeepLearning.AI 课程《Agent Harness Engineering》的公开视频内容全解
@@ -160,7 +160,7 @@ pnpm dlx vercel --prod
 - 全部 34 章的目录锚点、Callout 与 Lab 渲染、内部链接可达性
 - axe WCAG 2 A/AA 自动检查无 serious / critical 违规
 - 15 个目录内章节自测与 64 道自测题的交互可用性
-- 最终一轮自动化检查：125 项通过、0 项失败；34 章内容与内部链接检查 0 问题
+- 最终一轮自动化检查：126 项通过、0 项失败；34 章内容与内部链接检查 0 问题
 
 ## 许可与声明
 

@@ -1987,8 +1987,8 @@ summary::-webkit-details-marker {
 
 .site-footer-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 0.64fr));
-  gap: 38px;
+  grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 0.64fr));
+  gap: 32px;
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
@@ -2237,7 +2237,7 @@ summary::-webkit-details-marker {
   }
 
   .site-footer-inner {
-    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 30px;
   }
 

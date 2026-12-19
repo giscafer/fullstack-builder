@@ -10,7 +10,7 @@ export default function SiteFooter() {
             <span className="brand-mark">FSB</span>
             <span className="site-brand-text">
               <strong>全栈Builder</strong>
-              <small>Agent 工程与架构面试手册</small>
+              <small>Agent 工程与架构自测手册</small>
             </span>
           </Link>
           <p>
@@ -43,6 +43,13 @@ export default function SiteFooter() {
           </a>
           <a href={`${SITE.github}/issues`} target="_blank" rel="noreferrer">
             反馈与勘误
+          </a>
+        </div>
+
+        <div className="footer-col">
+          <p className="footer-label">友链</p>
+          <a href="https://study.giscafer.com/" target="_blank" rel="noopener noreferrer">
+            见微学堂
           </a>
         </div>
       </div>

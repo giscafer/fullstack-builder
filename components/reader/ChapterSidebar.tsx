@@ -89,7 +89,7 @@ export default function ChapterSidebar({
           <span className="brand-mark">FSB</span>
           <span>
             <strong>全栈Builder</strong>
-            <small>Agent 工程与架构面试手册</small>
+            <small>Agent 工程与架构自测手册</small>
           </span>
         </Link>
         <button

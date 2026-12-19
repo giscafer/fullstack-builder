@@ -16,7 +16,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "关于本书：来源、独立性与工程说明",
   description:
-    "《全栈Builder》是一本关于 Agent 工程与架构面试的开源电子书。了解它的课程覆盖范围、资料来源、独立性声明、隐私设计与反馈方式。",
+    "《全栈Builder》是一本关于 Agent 工程与架构实践与自测的开源电子书。了解它的课程覆盖范围、资料来源、独立性声明、隐私设计与反馈方式。",
   alternates: { canonical: "/about" },
 };
 
@@ -163,7 +163,7 @@ export default function AboutPage() {
               上下文如何管理、工具怎样设计、状态如何恢复、权限放在哪里、如何评测与计算成本。
             </p>
             <p>
-              它按“面试能用、工作能做”的标准组织内容，而不是按 API 文档组织。
+              它按“学完能用、工作能做”的标准组织内容，而不是按 API 文档组织。
               每一章尽量回答三件事：解决什么问题、在哪些约束下做何取舍、失败时会发生什么。
             </p>
 
