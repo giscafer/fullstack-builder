@@ -176,7 +176,7 @@ export default function AboutPage() {
             </p>
             <p>
               课程页的 Review Questions 与 Glossary 需要登录课程后查看。本书中的自测题、
-              面试题库与术语表为独立编写的学习材料，不是官方题目或官方答案。
+              自我测试与术语表为独立编写的学习材料，不是官方题目或官方答案。
               本书与 DeepLearning.AI 没有隶属、合作或背书关系；课程名称、课程内容与相关商标归其所有者。
             </p>
 
@@ -276,7 +276,7 @@ export default function AboutPage() {
                 </li>
                 <li>
                   <Check size={14} weight="bold" aria-hidden="true" />
-                  面试前用题库练口述，不要默读
+                  面试前用自测题练口述，不要默读
                 </li>
               </ul>
             </div>

@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     "MCP",
     "Agent Memory",
     "AI 应用架构师",
-    "面试题库",
+    "自我测试",
     "电子书",
   ],
   authors: [{ name: SITE.author, url: SITE.authorUrl }],

@@ -92,7 +92,7 @@ export const parts: Part[] = [
     id: "architecture",
     number: "07",
     title: "架构与面试",
-    subtitle: "系统设计、题库与作品集",
+    subtitle: "系统设计、自我测试与作品集",
     description:
       "把知识组织成架构判断与面试表达：参考架构、技术选型、四道系统设计真题、答题框架与 30 天冲刺计划。",
     color: "var(--part-architecture)",
@@ -456,10 +456,10 @@ export const chapters: Chapter[] = [
     slug: "interview-playbook",
     number: 33,
     partId: "architecture",
-    title: "面试题库与答题框架",
+    title: "自我测试与答题框架",
     summary:
       "基础、框架、架构、安全、行为五类问题的共同结构，以及如何把你的项目讲成有数据、有取舍、有反思的工程故事。",
-    tags: ["面试", "题库", "表达"],
+    tags: ["面试", "自测", "表达"],
     level: "进阶",
     minutes: 15,
   },

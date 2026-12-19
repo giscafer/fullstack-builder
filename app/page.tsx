@@ -171,7 +171,7 @@ export default function HomePage() {
             </div>
             <div className="stat-cell">
               <strong>60+</strong>
-              <span>道面试题与追问</span>
+              <span>道自测题与答题要点</span>
             </div>
             <div className="stat-cell">
               <strong>{totalMinutes}</strong>
@@ -370,8 +370,8 @@ export default function HomePage() {
                   60 多道题按基础、框架、架构、安全与行为分组，每题都有可直接复述的答案要点。
                   先自己答一遍，再看展开。
                 </p>
-                <Link href="/interview" className="button button-primary">
-                  进入面试题库
+                <Link href="/self-test" className="button button-primary">
+                  进入自我测试
                   <ArrowRight size={17} weight="bold" aria-hidden="true" />
                 </Link>
               </div>
@@ -387,7 +387,7 @@ export default function HomePage() {
                   </details>
                 ))}
                 <p className="interview-hint">
-                  更多题目在 <Link href="/interview">面试题库</Link>，可按主题筛选、逐题标记掌握程度。
+                  更多题目见 <Link href="/self-test">自我测试</Link> 页面，可按主题筛选、逐题标记掌握程度。
                 </p>
               </div>
             </div>

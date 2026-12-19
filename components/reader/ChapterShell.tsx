@@ -186,7 +186,7 @@ export default function ChapterShell({
                 读完别急着翻页。试着用一句话向别人解释：
                 <strong>{chapter.tags[0]}</strong> 解决了什么问题。
               </p>
-              <Link href="/interview">去题库练同类题 <ArrowRight size={13} aria-hidden="true" /></Link>
+              <Link href="/self-test">去做同类自测 <ArrowRight size={13} aria-hidden="true" /></Link>
             </div>
           </aside>
         </div>

@@ -87,7 +87,7 @@ export const roadmapTracks: RoadmapTrack[] = [
           "portfolio-30-days",
           "memory-taxonomy",
         ],
-        deliverable: "两道系统设计限时口述、项目 STAR 卡片，以及[面试题库](/interview)第一轮自测。",
+        deliverable: "两道系统设计限时口述、项目 STAR 卡片，以及[自我测试](/self-test)第一轮练习。",
         checkpoint: "完成一次 45 分钟模拟面试；能主动说出一个失败与改进。",
       },
     ],

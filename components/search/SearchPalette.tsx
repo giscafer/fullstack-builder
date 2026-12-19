@@ -26,7 +26,7 @@ type SearchDoc = {
 
 const QUICK_LINKS = [
   { href: "/roadmap", label: "学习路线", hint: "三条路线与时间安排" },
-  { href: "/interview", label: "面试题库", hint: "按主题刷题与自检" },
+  { href: "/self-test", label: "自我测试", hint: "按主题刷题与自检" },
   { href: "/glossary", label: "术语表", hint: "快速查概念" },
   { href: "/about", label: "关于本书", hint: "来源、更新与版权" },
 ];

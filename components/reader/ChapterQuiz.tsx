@@ -139,8 +139,8 @@ export default function ChapterQuiz({
               <ArrowCounterClockwise size={15} weight="bold" aria-hidden="true" />
               重做本章自测
             </button>
-            <Link href="/interview" className="button button-primary button-small">
-              去题库继续练
+            <Link href="/self-test" className="button button-primary button-small">
+              继续做自我测试
               <ArrowRight size={15} weight="bold" aria-hidden="true" />
             </Link>
           </div>

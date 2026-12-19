@@ -7,10 +7,10 @@ import InterviewBank from "@/components/interview/InterviewBank";
 import { INTERVIEW_CATEGORIES, interviewQuestions } from "@/content/interview";
 
 export const metadata: Metadata = {
-  title: "面试题库：64 道 Agent 工程题，练取舍而不是背答案",
+  title: "自我测试：64 道 Agent 工程题，练取舍而不是背答案",
   description:
-    "64 道 Agent 全栈与 AI 应用架构面试题，覆盖基础原理、框架与运行时、架构与工程、安全与治理、行为与项目。每题包含可复述的答题要点，支持按类别筛选、搜索与掌握标记。",
-  alternates: { canonical: "/interview" },
+    "64 道 Agent 全栈与 AI 应用架构自我检测题，覆盖基础原理、框架与运行时、架构与工程、安全与治理、行为与项目。每题包含可复述的答题要点，支持按类别筛选、搜索与掌握标记。",
+  alternates: { canonical: "/self-test" },
 };
 
 export default function InterviewPage() {
@@ -20,7 +20,7 @@ export default function InterviewPage() {
       <main className="page-main">
         <section className="page-hero">
           <div className="page-hero-inner">
-            <p className="eyebrow">INTERVIEW BANK</p>
+            <p className="eyebrow">SELF-TEST</p>
             <h1 className="page-title">
               {interviewQuestions.length} 道题，
               <br />

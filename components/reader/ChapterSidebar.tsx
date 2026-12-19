@@ -204,8 +204,8 @@ export default function ChapterSidebar({
             关于本书
           </Link>
           <span aria-hidden="true">·</span>
-          <Link href="/interview" onClick={onClose}>
-            面试题库
+          <Link href="/self-test" onClick={onClose}>
+            自我测试
           </Link>
           <span aria-hidden="true">·</span>
           <Link href="/glossary" onClick={onClose}>

@@ -18,6 +18,6 @@ export const SITE = {
 export const NAV_LINKS = [
   { href: "/#curriculum", label: "目录" },
   { href: "/roadmap", label: "学习路线" },
-  { href: "/interview", label: "面试题库" },
+  { href: "/self-test", label: "自我测试" },
   { href: "/glossary", label: "术语表" },
 ] as const;

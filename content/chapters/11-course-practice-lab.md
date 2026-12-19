@@ -147,7 +147,7 @@ get_board_state()       // 只读
 | 研究 Agent 与井字棋 Agent 扩展 | 本章 |
 
 :::practice 最后一步
-选扩展项目 A 或 B 中的一个，按上面验收标准实现，并录一段 3 分钟演示。然后回到[面试题库](/interview)，把与 Harness、Guardrails、Memory 相关的问题全部用自己的话答一遍。
+选扩展项目 A 或 B 中的一个，按上面验收标准实现，并录一段 3 分钟演示。然后回到[自我测试](/self-test)，把与 Harness、Guardrails、Memory 相关的问题全部用自己的话答一遍。
 :::
 
 ## 延伸阅读

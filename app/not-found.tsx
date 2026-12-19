@@ -34,7 +34,7 @@ export default function NotFound() {
               或者从这些入口开始
             </span>
             <Link href="/roadmap">学习路线</Link>
-            <Link href="/interview">面试题库</Link>
+            <Link href="/self-test">自我测试</Link>
             <Link href="/glossary">术语表</Link>
           </div>
         </div>

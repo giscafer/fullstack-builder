@@ -28,7 +28,7 @@ export default function SiteFooter() {
 
         <div className="footer-col">
           <p className="footer-label">练习</p>
-          <Link href="/interview">面试题库</Link>
+          <Link href="/self-test">自我测试</Link>
           <Link href="/glossary">术语表</Link>
           <Link href="/about">关于本书</Link>
         </div>
