@@ -1,0 +1,23 @@
+export const SITE = {
+  name: "全栈Builder",
+  englishName: "FULLSTACK BUILDER",
+  tagline: "Agent 工程与架构面试手册",
+  description:
+    "《全栈Builder》是一本可交互的开源电子书：从 Agent Loop、Tool Calling、LangChain、LangGraph、Deep Agents、Memory 到 MCP、沙箱与权限边界，带你建立可以面试 Agent 全栈开发与 AI 应用架构师的完整知识体系。",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fullstack-builder.vercel.app",
+  github: "https://github.com/giscafer/fullstack-builder",
+  author: "giscafer",
+  authorUrl: "https://github.com/giscafer",
+  courseUrl:
+    "https://www.deeplearning.ai/courses/agent-harness-engineering",
+  updated: "2026-12-19",
+  version: "1.0",
+  ogImage: "/og.png",
+} as const;
+
+export const NAV_LINKS = [
+  { href: "/#curriculum", label: "目录" },
+  { href: "/roadmap", label: "学习路线" },
+  { href: "/interview", label: "面试题库" },
+  { href: "/glossary", label: "术语表" },
+] as const;

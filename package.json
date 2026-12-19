@@ -1,0 +1,39 @@
+{
+  "name": "fullstack-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《全栈Builder》：Agent 工程与架构面试手册，一本可交互的开源电子书。",
+  "scripts": {
+    "dev": "tsx scripts/build-search-index.ts && next dev",
+    "build": "tsx scripts/build-search-index.ts && next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
+    "github-slugger": "^2.0.0",
+    "motion": "15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "rehype-highlight": "7.0.2",
+    "rehype-slug": "6.0.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "4.23.16",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@9.7.0",
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
