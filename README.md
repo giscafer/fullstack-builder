@@ -2,7 +2,9 @@
 
 **Agent 工程与架构面试手册**，一本可交互的开源电子书。
 
-[在线阅读](https://fullstack-builder.vercel.app) · [课程原页](https://www.deeplearning.ai/courses/agent-harness-engineering) · [问题反馈](https://github.com/giscafer/fullstack-builder/issues)
+[GitHub 仓库](https://github.com/giscafer/fullstack-builder) · [课程原页](https://www.deeplearning.ai/courses/agent-harness-engineering) · [问题反馈](https://github.com/giscafer/fullstack-builder/issues)
+
+> 线上地址：尚未发布。源码、生产构建与浏览器 QA 已完成；完成下方 Vercel 登录授权后即可上线，并将线上地址补到本行。
 
 ![《全栈Builder》封面](public/og.png)
 
@@ -20,6 +22,14 @@
 - 系统设计、64 道面试题、作品集与 30 天冲刺计划
 
 > 课程名称、视频内容与商标归 DeepLearning.AI 所有。本书是独立学习笔记与原创扩展，与课程方无隶属关系；官方 Review Questions 与 Glossary 需登录课程查看，书中的自测与题库为独立编写。
+
+## 界面预览
+
+| 首页：Agent 循环演示 | 阅读器：侧栏、正文与本章目录 |
+| --- | --- |
+| ![首页桌面端](docs/preview/home-desktop.jpg) | ![阅读器桌面端](docs/preview/chapter-desktop.jpg) |
+| 深色模式 | 移动端首页 |
+| ![深色模式](docs/preview/home-dark.jpg) | ![移动端](docs/preview/home-mobile.jpg) |
 
 ## 内容规模
 
@@ -129,14 +139,16 @@ scripts/
 1. 将仓库导入 Vercel，Framework Preset 选择 Next.js。
 2. Build Command 使用默认的 `pnpm build`，Output 使用 Next.js 默认输出。
 3. 可选环境变量 `NEXT_PUBLIC_SITE_URL` 指定线上域名，用于 canonical、Open Graph 与 sitemap。
-4. 部署后更新 `lib/site.ts` 中的默认地址（如使用自定义域名）。
+4. 部署后把线上地址补充到本 README 顶部，并按需更新 `lib/site.ts` 中的默认地址。
 
-或使用 CLI：
+或使用 CLI（首次需先执行 `vercel login`）：
 
 ```bash
 pnpm dlx vercel
 pnpm dlx vercel --prod
 ```
+
+> 当前仓库尚未绑定线上域名；`https://fullstack-builder.vercel.app` 是预留的默认地址，首次部署后可将其替换为实际地址。
 
 ## 质量验证
 
@@ -148,6 +160,7 @@ pnpm dlx vercel --prod
 - 全部 34 章的目录锚点、Callout 与 Lab 渲染、内部链接可达性
 - axe WCAG 2 A/AA 自动检查无 serious / critical 违规
 - 15 个目录内章节自测与 64 道面试题的交互可用性
+- 最终一轮自动化检查：123 项通过、0 项失败；34 章内容与内部链接检查 0 问题
 
 ## 许可与声明
 
