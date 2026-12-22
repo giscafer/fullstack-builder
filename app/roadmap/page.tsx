@@ -5,6 +5,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import RoadmapBoard from "@/components/roadmap/RoadmapBoard";
 import { roadmapTracks } from "@/content/roadmap";
+import { BOOK_STATS } from "@/content/curriculum";
 
 export const metadata: Metadata = {
   title: "学习路线：14 天冲刺、4 周实战、8 周架构师",
@@ -22,7 +23,7 @@ export default function RoadmapPage() {
           <div className="page-hero-inner">
             <p className="eyebrow">ROADMAP</p>
             <h1 className="page-title">
-              别从第 1 页读到第 34 页，
+              别从第 1 页读到第 {BOOK_STATS.chapters} 页，
               <br />
               除非你时间很充裕。
             </h1>

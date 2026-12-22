@@ -281,6 +281,18 @@ export default function AboutPage() {
               </ul>
             </div>
 
+            <div className="about-card">
+              <p className="mini-label">扩展阅读</p>
+              <h3>学习资料库</h3>
+              <p>
+                按主题整理的官方文档、源码、课程、论文与社区入口，适合在读书之外继续深挖。
+              </p>
+              <Link href="/resources" className="text-link">
+                浏览全部资料
+                <ArrowRight size={14} weight="bold" aria-hidden="true" />
+              </Link>
+            </div>
+
             <Link href="/#curriculum" className="text-link">
               回到全书目录
               <ArrowRight size={14} weight="bold" aria-hidden="true" />

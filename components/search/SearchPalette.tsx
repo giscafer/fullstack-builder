@@ -25,7 +25,9 @@ type SearchDoc = {
 };
 
 const QUICK_LINKS = [
+  { href: "/chapters/why-agent-harness", label: "开始阅读", hint: "从第 01 章进入全书" },
   { href: "/roadmap", label: "学习路线", hint: "三条路线与时间安排" },
+  { href: "/resources", label: "学习资料", hint: "官方文档、源码与课程导航" },
   { href: "/self-test", label: "自我测试", hint: "按主题刷题与自检" },
   { href: "/glossary", label: "术语表", hint: "快速查概念" },
   { href: "/about", label: "关于本书", hint: "来源、更新与版权" },
@@ -198,7 +200,7 @@ export default function SearchPalette() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="搜索 34 章：interrupt、MCP、权限边界、Memory…"
+            placeholder="搜索全书：interrupt、MCP、权限边界、Memory…"
             aria-label="搜索关键词"
             autoComplete="off"
             spellCheck={false}

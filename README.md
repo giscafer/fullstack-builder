@@ -1,6 +1,6 @@
 # 全栈Builder
 
-**Agent 工程与架构自测手册**，一本可交互的开源电子书。当前为 2026.12 版（更新于 2026-12-19）。
+**Agent 工程与架构自测手册**，一本可交互的开源电子书。当前为 2026.12 版（更新于 2026-12-22）。
 
 [GitHub 仓库](https://github.com/giscafer/fullstack-builder) · [课程原页](https://www.deeplearning.ai/courses/agent-harness-engineering) · [问题反馈](https://github.com/giscafer/fullstack-builder/issues)
 
@@ -19,6 +19,7 @@
 - Agent Memory 分类、生命周期、LangMem、Mem0、Letta、Zep / Graphiti
 - 编排、工具调用、本地执行、沙箱、权限边界与审批
 - Context Engineering、Agentic RAG、MCP、评测、可观测性与成本
+- Agent 平台与桌面客户端：FastAPI / PostgreSQL / Celery、SSE / WebSocket / AG-UI、React 控制台、Langfuse / Prometheus、Electron / 本地 MCP / 离线同步 / 签名与发布
 - 系统设计、64 道自我测试题、作品集与 30 天冲刺计划
 
 > 课程名称、视频内容与商标归 DeepLearning.AI 所有。本书是独立学习笔记与原创扩展，与课程方无隶属关系；官方 Review Questions 与 Glossary 需登录课程查看，书中的自测题与解析为独立编写。
@@ -27,25 +28,27 @@
 
 | 内容 | 数量 |
 | --- | --- |
-| 部分 | 8 个 |
-| 章节 | 34 章 |
-| 正文字符 | 约 16.8 万字符（含代码） |
-| 精读时长 | 501 分钟（按 34 章标注时长汇总） |
+| 部分 | 9 个 |
+| 章节 | 40 章 |
+| 正文字符 | 约 22.1 万字符（含代码） |
+| 精读时长 | 602 分钟（按 40 章标注时长汇总） |
 | 自我测试题 | 64 道，5 个分类，含答题要点 |
-| 章节自测 | 15 章 · 45 道题 |
+| 章节自测 | 21 章 · 63 道题 |
 | 交互 Lab | 3 个：Permission Lab、Memory Lab、选型罗盘 |
-| 术语表 | 58 个术语，6 个分类 |
+| 术语表 | 78 个术语，6 个分类 |
 | 学习路线 | 3 条：14 天冲刺、4 周实战、8 周架构师 |
+| 学习资料 | 215 个资源，10 个分类，9 份先读推荐 |
 
 ## 站点页面
 
 | 路由 | 页面内容 |
 | --- | --- |
-| `/` | 首页：Agent 循环演示、六个平面、八部分三十四章目录、课程、学习路线与自我测试入口 |
-| `/chapters/[slug]` | 34 章阅读器：章节侧栏、本章目录、章节自测、上下章导航 |
+| `/` | 首页：Agent 循环演示、六个平面、九部分四十章目录、课程、学习路线与自我测试入口 |
+| `/chapters/[slug]` | 40 章阅读器：章节侧栏、本章目录、章节自测、上下章导航 |
 | `/roadmap` | 三条学习路线：阶段章节、本阶段交付与过关检查 |
+| `/resources` | 学习资料库：215 个官方文档、源码、课程、论文与社区资源，按 10 个主题分类并支持搜索 |
 | `/self-test` | 64 道自我测试题：五个分类、搜索、筛选与掌握标记 |
-| `/glossary` | 58 个术语：六个分类、搜索与章节链接 |
+| `/glossary` | 78 个术语：六个分类、搜索与章节链接 |
 | `/about` | 关于本书：课程覆盖与独立性、资料来源、隐私、许可与反馈 |
 | `/sitemap.xml`、`/robots.txt` | 构建时自动生成的站点地图与爬虫规则 |
 
@@ -59,6 +62,7 @@
 - 自我测试：按类别 / 掌握状态筛选、搜索、全部展开 / 收起，掌握进度持久化
 - 术语表：关键词搜索、分类筛选，术语链接到对应章节
 - 学习路线：三条路线切换，展示阶段章节、交付物与过关检查
+- 学习资料库：215 个资源按 10 个主题分类，支持关键词搜索、分类筛选与 9 份先读推荐
 - 阅读进度、已读章节、上次阅读位置、正文字号、主题与自我测试掌握标记均只保存在浏览器 localStorage，无账号、无统计脚本
 - 响应式桌面 / 平板 / 手机布局，键盘可操作，WCAG AA 颜色对比度
 
@@ -74,6 +78,7 @@
 | 05 记忆 | Memory 分类学、记忆框架、Agentic RAG、记忆生命周期 |
 | 06 治理 | 威胁模型、权限、工具安全、生产可靠性 |
 | 07 架构与面试 | 参考架构、系统设计真题、答题方法、作品集与 30 天计划 |
+| 08 产品工程 | FastAPI 平台后端与多租户、SSE / WebSocket 与 AG-UI、React 控制台、Langfuse / Prometheus、Electron 架构与本地数据、签名与自动更新 |
 
 ## 学习路线
 
@@ -119,18 +124,20 @@ pnpm start
 ```text
 app/
   page.tsx             首页
-  chapters/[slug]/     34 章阅读器
+  chapters/[slug]/     40 章阅读器
   roadmap/             学习路线
+  resources/           学习资料库
   self-test/           64 道自我测试题
   glossary/            术语表
   about/               关于本书
 content/
   curriculum.ts        章节与部分元数据
-  chapters/*.md        34 章正文
-  quizzes.ts           15 章 · 45 道章节自测题
+  chapters/*.md        40 章正文
+  quizzes.ts           21 章 · 63 道章节自测题
   interview.ts         64 道自我测试题库（沿用 interview 命名）
-  glossary.ts          58 个术语与 6 个分类
+  glossary.ts          78 个术语与 6 个分类
   roadmap.ts           三条学习路线
+  resources.ts         215 个学习资料、10 个分类与 9 份先读推荐
 components/
   layout/              站点头部与页脚
   home/                首页 Agent 循环与六个平面演示
@@ -141,6 +148,7 @@ components/
   interview/           自我测试渲染（页面路由为 /self-test）
   glossary/            术语表浏览器
   roadmap/             学习路线面板
+  resources/           学习资料浏览器
   ui/                  搜索入口、主题切换
   providers/           主题、字号、搜索与阅读进度状态
 lib/
@@ -190,10 +198,10 @@ pnpm dlx vercel --prod
 - 桌面 1440px、移动 390px、窄屏 320px，浅色与深色主题
 - 无横向滚动、主导航单行、首屏标题与 CTA 可见
 - 搜索、主题切换、字号、专注模式、进度持久化、Permission Lab、Memory Lab、选型罗盘、章节自测、自我测试题筛选、术语表、路线切换
-- 全部 34 章的目录锚点、Callout 与 Lab 渲染、内部链接可达性
+- 全部 40 章的目录锚点、Callout 与 Lab 渲染、内部链接可达性
 - axe WCAG 2 A/AA 自动检查无 serious / critical 违规
-- 15 个章节自测与 64 道自我测试题的交互可用性
-- 最终一轮自动化检查：126 项通过、0 项失败；34 章内容与内部链接检查 0 问题
+- 21 个章节自测与 64 道自我测试题的交互可用性
+- 最终一轮自动化检查：126 项通过、0 项失败；40 章内容与内部链接检查 0 问题
 
 ## 许可与声明
 

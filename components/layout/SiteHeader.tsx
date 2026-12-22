@@ -88,7 +88,7 @@ export default function SiteHeader() {
             </Link>
           ))}
           <Link href="/about" onClick={() => setMenuOpen(false)}>
-            <span>05</span>
+            <span>{String(NAV_LINKS.length + 1).padStart(2, "0")}</span>
             关于本书
             <ArrowUpRight size={15} aria-hidden="true" />
           </Link>

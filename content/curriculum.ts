@@ -97,6 +97,15 @@ export const parts: Part[] = [
       "把知识组织成架构判断与面试表达：参考架构、技术选型、四道系统设计真题、答题框架与 30 天冲刺计划。",
     color: "var(--part-architecture)",
   },
+  {
+    id: "product",
+    number: "08",
+    title: "产品工程",
+    subtitle: "平台、协议与桌面客户端",
+    description:
+      "把 Agent 能力交付成产品：FastAPI 平台后端与多租户插件装配、SSE/WebSocket 与 AG-UI 流式协议、React 控制台、Langfuse/Prometheus 可观测性，以及 Electron 桌面端的数据、签名与发布工程。",
+    color: "var(--part-product)",
+  },
 ];
 
 export const chapters: Chapter[] = [
@@ -473,6 +482,72 @@ export const chapters: Chapter[] = [
     tags: ["作品集", "冲刺", "项目"],
     level: "入门",
     minutes: 12,
+  },
+  {
+    slug: "agent-platform-backend",
+    number: 35,
+    partId: "product",
+    title: "Agent 平台后端：FastAPI、任务队列与插件装配",
+    summary:
+      "从控制面、数据面与执行面拆解 Agent 平台：FastAPI 异步边界、Outbox 与 Celery/Redis 任务语义、PostgreSQL 多租户隔离，以及技能、工具与 MCP 的插件化装配。",
+    tags: ["FastAPI", "PostgreSQL", "多租户", "插件"],
+    level: "高级",
+    minutes: 18,
+  },
+  {
+    slug: "streaming-protocol",
+    number: 36,
+    partId: "product",
+    title: "流式协议：SSE、WebSocket 与 AG-UI 事件",
+    summary:
+      "区分模型 token 流、运行事件流与执行状态，设计有序事件信封、AG-UI 映射、断线续传、审批事件与背压，并讲清事件重放和检查点恢复的边界。",
+    tags: ["SSE", "WebSocket", "AG-UI", "断线续传"],
+    level: "高级",
+    minutes: 16,
+  },
+  {
+    slug: "agent-console-frontend",
+    number: 37,
+    partId: "product",
+    title: "Agent 控制台：React、TypeScript 与流式交互",
+    summary:
+      "用事件驱动的状态管理构建调试与管理界面：Token 级流式渲染、增量 Markdown、长列表虚拟化、断线重连、审批确认卡与类型安全的协议消费。",
+    tags: ["React", "TypeScript", "流式渲染", "虚拟列表"],
+    level: "高级",
+    minutes: 17,
+  },
+  {
+    slug: "observability-stack",
+    number: 38,
+    partId: "product",
+    title: "可观测性落地：Langfuse、Prometheus 与成本账本",
+    summary:
+      "把 Trace、Metrics 与成本落到工具链：Langfuse 记录模型与工具轨迹，Prometheus 定义并聚合服务指标，建立可核对的 token 账本、告警与单位成功任务成本。",
+    tags: ["Langfuse", "Prometheus", "指标", "成本"],
+    level: "高级",
+    minutes: 15,
+  },
+  {
+    slug: "electron-desktop-architecture",
+    number: 39,
+    partId: "product",
+    title: "Electron 桌面端：多进程、多窗口与本地能力",
+    summary:
+      "设计安全的 Electron 进程模型、最小化 IPC 与 BFF、多窗口与事件路由，并接入本地文件、系统通知、全局快捷键、本地 MCP 与后台任务恢复。",
+    tags: ["Electron", "多进程", "BFF", "本地 MCP"],
+    level: "高级",
+    minutes: 17,
+  },
+  {
+    slug: "desktop-data-and-release",
+    number: 40,
+    partId: "product",
+    title: "桌面数据与发布：离线同步、签名与自动更新",
+    summary:
+      "补齐桌面端的交付工程：SQLite 与 IndexedDB 分层、加密存储、outbox 与增量同步、electron-builder 打包、代码签名与公证、灰度更新和崩溃监控。",
+    tags: ["SQLite", "IndexedDB", "electron-builder", "自动更新"],
+    level: "高级",
+    minutes: 18,
   },
 ];
 

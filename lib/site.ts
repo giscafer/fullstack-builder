@@ -10,7 +10,7 @@ export const SITE = {
   authorUrl: "https://github.com/giscafer",
   courseUrl:
     "https://www.deeplearning.ai/courses/agent-harness-engineering",
-  updated: "2026-12-19",
+  updated: "2026-12-22",
   version: "1.0",
   ogImage: "/og.png",
 } as const;
@@ -18,6 +18,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { href: "/#curriculum", label: "目录" },
   { href: "/roadmap", label: "学习路线" },
+  { href: "/resources", label: "学习资料" },
   { href: "/self-test", label: "自我测试" },
   { href: "/glossary", label: "术语表" },
 ] as const;

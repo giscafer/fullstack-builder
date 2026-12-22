@@ -612,6 +612,252 @@ const quizzes: Record<string, QuizQuestion[]> = {
         "这些是 Agent 区别于普通后端的关键点，也能展示工程判断与治理意识。",
     },
   ],
+  "agent-platform-backend": [
+    {
+      id: "platform-1",
+      question: "创建 Run 时，为什么要把业务写入与入队消息放进同一个 Outbox 事务？",
+      options: [
+        "为了让数据库写入更慢",
+        "避免“数据库成功但队列丢失”或“入队成功但事务回滚”的双写不一致，派发失败还能重试",
+        "因为 Celery 不支持直接发送任务",
+        "为了让 Redis 成为唯一的状态存储",
+      ],
+      answer: 1,
+      explanation:
+        "Outbox 记录与业务数据同事务提交，派发器负责可靠发送；Worker 仍需幂等以应对重复投递。",
+    },
+    {
+      id: "platform-2",
+      question: "多租户 Agent 平台中，当前请求的 tenant_id 应该从哪里获得？",
+      options: [
+        "请求体里由客户端传入的 tenant_id",
+        "查询参数里的 tenant_id",
+        "认证令牌解析出的可信上下文，数据库 RLS 等做兜底",
+        "模型根据用户描述推断出来的租户",
+      ],
+      answer: 2,
+      explanation:
+        "身份与租户只能来自认证上下文；请求参数可伪造，模型输出不可信。数据库策略与查询约束是额外防线。",
+    },
+    {
+      id: "platform-3",
+      question: "Agent 平台为什么要在 Run 启动时冻结 Agent 与插件的版本快照？",
+      options: [
+        "为了减少数据库存储",
+        "为了防止运行期间插件升级造成行为漂移，并让问题可复现、可审计",
+        "因为插件不支持版本号",
+        "为了绕过权限检查",
+      ],
+      answer: 1,
+      explanation:
+        "运行中的任务需要稳定的依赖集合；冻结版本才能审计“当时到底用了什么”，避免中途行为变化。",
+    },
+  ],
+  "streaming-protocol": [
+    {
+      id: "stream-1",
+      question: "客户端 SSE 断线重连后，服务端主要依据什么补齐漏掉的事件？",
+      options: [
+        "连接对象里保存的内存字符串",
+        "事件日志与客户端携带的游标（Last-Event-ID / seq），游标过期时下发快照",
+        "重新执行整个 Agent 任务",
+        "让用户手动刷新页面",
+      ],
+      answer: 1,
+      explanation:
+        "运行事件持久化并带单调序号；客户端带游标续传，超出保留窗口时用快照重建视图。",
+    },
+    {
+      id: "stream-2",
+      question: "为什么客户端重放事件时不能顺便重新调用工具？",
+      options: [
+        "因为事件里不包含工具名",
+        "重放只用于重建 UI，执行恢复必须靠检查点、租约、幂等与业务对账",
+        "因为工具永远不能重试",
+        "因为 SSE 不支持工具调用",
+      ],
+      answer: 1,
+      explanation:
+        "事件流展示“发生过什么”，执行状态由检查点与幂等记录决定。把重放当重跑会重复产生副作用。",
+    },
+    {
+      id: "stream-3",
+      question: "审批为什么必须与具体工具参数绑定，并在恢复前再次校验？",
+      options: [
+        "为了让审批卡片更长",
+        "防止用户批准的是参数 A、恢复执行时却执行了参数 B，绕过审批语义",
+        "因为参数不能序列化",
+        "因为模型要求每次审批都重试",
+      ],
+      answer: 1,
+      explanation:
+        "审批对象是具体动作；参数哈希、策略版本与过期时间共同保证审批不会被执行语义替换。",
+    },
+  ],
+  "agent-console-frontend": [
+    {
+      id: "console-1",
+      question: "模型每产生一个 token 就调用 setState 更新整棵消息树，主要问题是什么？",
+      options: [
+        "会导致后端崩溃",
+        "高频更新触发大量重渲染，应缓冲 delta 并按帧或时间片合并后只刷新变化的消息",
+        "React 不支持流式文本",
+        "会让 token 数量变多",
+      ],
+      answer: 1,
+      explanation:
+        "把高频流式增量与 React 渲染解耦，合并刷新并缩小订阅粒度，才能保持界面顺滑。",
+    },
+    {
+      id: "console-2",
+      question: "流式 Markdown 渲染的合理做法是什么？",
+      options: [
+        "每个字符都全量重新解析并直接注入 HTML",
+        "缓存已闭合的 Markdown 块，只重解析尾部未闭合块，并对输出做清洗",
+        "关闭所有 Markdown 格式",
+        "只在最终回答完成后一次性显示，无需流式",
+      ],
+      answer: 1,
+      explanation:
+        "分块缓存减少解析成本，尾部增量解析保证流式效果，输出清洗防止 HTML 注入。",
+    },
+    {
+      id: "console-3",
+      question: "审批卡片提交后，界面状态应以什么为准？",
+      options: [
+        "点击按钮后立即本地永久标记为已批准",
+        "以服务端确认和后续审批事件为准，提交中禁用按钮并带幂等键，过期或取消时转为只读",
+        "只在浏览器 localStorage 记录决定",
+        "由前端根据按钮颜色判断",
+      ],
+      answer: 1,
+      explanation:
+        "审批是服务端状态机的写操作，前端不能单方面完成；幂等、过期与服务端事件共同保证一致性。",
+    },
+  ],
+  "observability-stack": [
+    {
+      id: "obs-1",
+      question: "Langfuse 与 Prometheus 在 Agent 可观测体系中应如何分工？",
+      options: [
+        "二者完全重复，选一个即可",
+        "Langfuse 看单次运行的模型与工具轨迹，Prometheus 做可聚合时序指标与告警，通过 trace_id / run_id 关联",
+        "Prometheus 只能存日志",
+        "Langfuse 只能用于计费",
+      ],
+      answer: 1,
+      explanation:
+        "Trace 解释一次运行为什么这样，Metrics 解释整体是否健康；两者通过关联 ID 与日志打通。",
+    },
+    {
+      id: "obs-2",
+      question: "为什么不应把 run_id、user_id 或完整错误消息放进 Prometheus 标签？",
+      options: [
+        "因为 Prometheus 不支持字符串",
+        "标签组合会制造高基数时间序列，显著增加存储与查询开销",
+        "因为这样指标不准确",
+        "因为 run_id 没有顺序",
+      ],
+      answer: 1,
+      explanation:
+        "指标标签应当低基数、可聚合；明细标识放在 trace、日志或事件表中。",
+    },
+    {
+      id: "obs-3",
+      question: "关于 Agent 成本核算，哪一项最准确？",
+      options: [
+        "用 Prometheus Counter 的 increase 结果直接作为供应商账单",
+        "以带价格版本的 usage_ledger 记录每次调用的 token 与成本，定期与供应商账单对账，并以单位成功任务成本评估",
+        "只统计主模型最后一次调用的 token",
+        "只要模型单价便宜，成本一定更低",
+      ],
+      answer: 1,
+      explanation:
+        "Counter 适合监控趋势，重启与采集间隔会影响精确性；计费要用账本，成本要包含重试、工具与人工并按成功任务衡量。",
+    },
+  ],
+  "electron-desktop-architecture": [
+    {
+      id: "electron-1",
+      question: "Electron 渲染进程的安全基线应该是什么？",
+      options: [
+        "开启 nodeIntegration，方便前端直接读写文件",
+        "开启 sandbox 与 contextIsolation，关闭 nodeIntegration，由 preload 暴露最小化的类型化 API",
+        "关闭 webSecurity 以解决跨域",
+        "把 ipcRenderer 完整挂到 window 上",
+      ],
+      answer: 1,
+      explanation:
+        "渲染进程运行不可信前端代码；权限应通过 preload 白名单 API 与主进程校验收窄，而不是把 Node 与任意 IPC 暴露给页面。",
+    },
+    {
+      id: "electron-2",
+      question: "桌面端 BFF 与用户令牌放在哪里更合适？",
+      options: [
+        "放在渲染进程的 localStorage 中，方便请求",
+        "放在主进程 BFF，令牌存系统密钥链，渲染进程只拿短期展示所需的会话信息",
+        "硬编码在安装包里",
+        "通过 URL 查询参数传给每个页面",
+      ],
+      answer: 1,
+      explanation:
+        "渲染进程可能遭遇 XSS；凭证与刷新逻辑留在主进程，所有请求经主进程鉴权，令牌不暴露给页面。",
+    },
+    {
+      id: "electron-3",
+      question: "多窗口订阅同一个 Run 的事件时，主进程应如何处理？",
+      options: [
+        "向所有窗口广播所有事件",
+        "维护窗口与订阅关系的注册表，只转发给订阅了该 Run 的窗口，并在窗口关闭时清理",
+        "每个窗口自己重新执行 Agent",
+        "把事件写进全局变量让窗口轮询",
+      ],
+      answer: 1,
+      explanation:
+        "事件路由要最小化并清理订阅，避免泄露无关会话或占用资源；窗口只是视图，执行状态由主进程或服务端维护。",
+    },
+  ],
+  "desktop-data-and-release": [
+    {
+      id: "desktop-1",
+      question: "桌面端本地数据的推荐分层是什么？",
+      options: [
+        "所有数据都放 IndexedDB，包括访问令牌",
+        "主进程 SQLite 存会话、Run、同步队列与游标，IndexedDB 放界面草稿等可丢弃状态，令牌放系统密钥链",
+        "所有消息都放内存，退出即丢",
+        "把服务端数据库文件整个下载到本地",
+      ],
+      answer: 1,
+      explanation:
+        "本地 SQLite 承担离线缓存与队列，IndexedDB 只保存可重建的界面状态，敏感凭证由系统密钥链保护。",
+    },
+    {
+      id: "desktop-2",
+      question: "离线发送消息时，怎样避免恢复网络后产生重复消息？",
+      options: [
+        "等联网后再让用户重新输入",
+        "本地消息与 outbox 在同一事务写入，请求带幂等键，服务端去重，客户端按业务 ID 合并重复响应",
+        "每次重试都生成新的消息 ID",
+        "直接把消息放在内存队列里，不做持久化",
+      ],
+      answer: 1,
+      explanation:
+        "持久化 outbox 保证重启后仍能发送，幂等键与服务端去重保证重复发送不会产生重复副作用。",
+    },
+    {
+      id: "desktop-3",
+      question: "桌面端自动更新，哪项做法是正确的？",
+      options: [
+        "任何新版本立即全量推送，发现崩溃再撤回",
+        "更新包经签名校验后安装，按稳定分桶灰度放量，监控更新失败与崩溃指标，并保留回滚与紧急开关",
+        "关闭代码签名以简化流程",
+        "在 Agent 写入文件的过程中强制重启安装",
+      ],
+      answer: 1,
+      explanation:
+        "自动更新本身是高危变更：签名与哈希确保来源可信，灰度与监控限制影响面，回滚与开关处理失败，安装前等待任务安全点。",
+    },
+  ],
 };
 
 export function getQuiz(slug: string): QuizQuestion[] | undefined {

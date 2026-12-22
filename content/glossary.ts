@@ -461,6 +461,150 @@ export const glossaryTerms: GlossaryTerm[] = [
       "每成功完成一个任务的综合成本，包括模型 token、工具调用、沙箱与人工成本。比单 token 价格更能反映经济性。",
     chapter: "/chapters/production-reliability",
   },
+  {
+    term: "Multi-tenancy",
+    english: "Multi-tenant",
+    category: "architecture",
+    definition:
+      "多个租户共享同一套服务与数据基础设施，同时在身份、数据、配额、密钥与审计上彼此隔离。租户身份必须来自认证上下文，并由查询约束与数据库策略兜底。",
+    chapter: "/chapters/agent-platform-backend",
+  },
+  {
+    term: "Outbox Pattern",
+    category: "architecture",
+    definition:
+      "把业务数据与待发送消息写入同一个数据库事务，再由派发器可靠地投递到队列。用于避免“数据库成功、入队失败”的双写不一致，消费端仍须幂等。",
+    chapter: "/chapters/agent-platform-backend",
+  },
+  {
+    term: "Row-Level Security",
+    english: "RLS",
+    category: "security",
+    definition:
+      "PostgreSQL 等数据库提供的行级访问策略，按当前会话的租户或用户属性限制可见与可写的行。它是应用层权限校验之外的兜底，需要正确设置连接角色与会话变量。",
+    chapter: "/chapters/agent-platform-backend",
+  },
+  {
+    term: "Run Lease",
+    category: "architecture",
+    definition:
+      "Worker 领取某个 Run 的执行权时获得的带过期时间的租约。执行期间需要续约，崩溃后租约过期可被重新领取，配合检查点与幂等保证恢复安全。",
+    chapter: "/chapters/agent-platform-backend",
+  },
+  {
+    term: "Plugin Registry",
+    category: "architecture",
+    definition:
+      "统一登记技能、工具与 MCP Server 的清单、版本、权限声明与签名的注册中心；Agent 发布时冻结依赖版本，Run 启动时记录快照，保证可复现与可审计。",
+    chapter: "/chapters/agent-platform-backend",
+  },
+  {
+    term: "Server-Sent Events",
+    english: "SSE",
+    category: "frameworks",
+    definition:
+      "基于 HTTP 的服务器到客户端单向事件流，使用 text/event-stream、事件 id 与自动重连机制，适合 Agent 运行事件、日志与流式文本推送。",
+    chapter: "/chapters/streaming-protocol",
+  },
+  {
+    term: "AG-UI",
+    category: "frameworks",
+    definition:
+      "面向 Agent 前端的事件协议，定义运行生命周期、文本消息、工具调用、状态快照与增量、自定义事件等公共词汇，便于客户端渲染与服务端解耦。",
+    chapter: "/chapters/streaming-protocol",
+  },
+  {
+    term: "Resume Cursor",
+    category: "architecture",
+    definition:
+      "客户端记录的最后已处理事件序号或事件 ID。断线重连时携带游标请求补发；超出保留窗口时服务端改为下发快照并重置游标。",
+    chapter: "/chapters/streaming-protocol",
+  },
+  {
+    term: "Backend for Frontend",
+    english: "BFF",
+    category: "architecture",
+    definition:
+      "面向特定客户端形态的后端适配层。在桌面端常由主进程承担：聚合平台 API 与 Agent Runtime、管理登录与令牌、转换协议并缓存事件，不把凭证暴露给渲染进程。",
+    chapter: "/chapters/electron-desktop-architecture",
+  },
+  {
+    term: "contextBridge",
+    category: "security",
+    definition:
+      "Electron 提供的安全桥接 API，在开启 contextIsolation 时把最小化、白名单化的方法暴露给渲染进程，而不是暴露 Node.js 或完整 IPC 对象。",
+    chapter: "/chapters/electron-desktop-architecture",
+  },
+  {
+    term: "Electron",
+    category: "frameworks",
+    definition:
+      "基于 Chromium 与 Node.js 的跨平台桌面应用框架。通过主进程、渲染进程、preload 与 utility 进程分离权限，适合需要本地文件、系统集成与离线能力的客户端。",
+    chapter: "/chapters/electron-desktop-architecture",
+  },
+  {
+    term: "Local MCP",
+    category: "frameworks",
+    definition:
+      "运行在用户设备上的 MCP Server，由桌面主进程按清单启动并限制权限、环境变量与文件范围。需要工具审批、进程回收、来源校验与凭证隔离。",
+    chapter: "/chapters/electron-desktop-architecture",
+  },
+  {
+    term: "IndexedDB",
+    category: "architecture",
+    definition:
+      "浏览器与渲染进程使用的异步客户端数据库。适合界面草稿、可丢弃缓存与离线壳资源，不应作为会话与凭证的唯一存储，也不应替代主进程 SQLite。",
+    chapter: "/chapters/desktop-data-and-release",
+  },
+  {
+    term: "SQLite WAL",
+    category: "architecture",
+    definition:
+      "SQLite 的预写日志模式，允许读写并发并提升写入吞吐。桌面端通常由主进程独占写入，配合事务、busy_timeout、定期 checkpoint 与迁移管理使用。",
+    chapter: "/chapters/desktop-data-and-release",
+  },
+  {
+    term: "Code Signing & Notarization",
+    category: "security",
+    definition:
+      "用开发者证书对桌面应用与安装包签名以证明来源与完整性；macOS 还需经过 Apple 公证并把票据 staple 到应用，Windows 使用 Authenticode 与时间戳。",
+    chapter: "/chapters/desktop-data-and-release",
+  },
+  {
+    term: "Staged Rollout",
+    category: "architecture",
+    definition:
+      "按比例或稳定分桶逐步向用户推送新版本，并在崩溃率、更新失败率、任务成功率等指标恶化时暂停或回滚。用于控制桌面端与模型配置变更的影响面。",
+    chapter: "/chapters/desktop-data-and-release",
+  },
+  {
+    term: "Crash Reporting",
+    category: "architecture",
+    definition:
+      "采集并上传崩溃转储与未捕获异常，结合符号文件还原堆栈，按版本与平台统计 crash-free sessions。必须脱敏、可关闭，并覆盖主进程、渲染进程与子进程。",
+    chapter: "/chapters/desktop-data-and-release",
+  },
+  {
+    term: "Langfuse",
+    category: "architecture",
+    definition:
+      "面向 LLM 与 Agent 的追踪与观测平台，记录模型调用、工具调用、会话、prompt 版本与评分，适合回答“这次运行为什么这样”，可与 Prometheus 指标通过 trace 关联。",
+    chapter: "/chapters/observability-stack",
+  },
+  {
+    term: "Prometheus",
+    category: "architecture",
+    definition:
+      "以拉取方式采集时序指标并支持 PromQL 查询与告警的系统，适合任务成功率、延迟、队列与 token 成本等可聚合指标；不用于存储单次运行的完整轨迹。",
+    chapter: "/chapters/observability-stack",
+  },
+  {
+    term: "Metric Cardinality",
+    category: "architecture",
+    definition:
+      "指标标签组合产生的时间序列数量。把 run_id、user_id 或错误原文放进标签会导致高基数，带来存储与查询压力；明细应放在 trace 或日志中。",
+    chapter: "/chapters/observability-stack",
+  },
 ];
 
 export function getGlossaryCount(category: GlossaryCategoryId): number {

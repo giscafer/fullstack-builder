@@ -24,6 +24,7 @@ export default function SiteFooter() {
           <Link href="/chapters/why-agent-harness">从第 01 章开始</Link>
           <Link href="/#curriculum">全书目录</Link>
           <Link href="/roadmap">学习路线</Link>
+          <Link href="/resources">学习资料</Link>
         </div>
 
         <div className="footer-col">

@@ -86,7 +86,7 @@ const TRACKS = [
     label: "02 · 工程实战",
     title: "4 周，上线一个内部 Agent 工具",
     time: "每周 8–10 小时",
-    route: "03–06 → 09 → 12–19 → 27–30",
+    route: "03–06 → 09 → 12–19 → 27–30 → 35–40",
     outcome: "带审批、评测与追踪的可用服务",
     description: "适合已经在做 AI 应用，想把 Demo 推到生产，补上持久化、权限、沙箱和可观测性。",
   },
@@ -95,7 +95,7 @@ const TRACKS = [
     label: "03 · 架构师",
     title: "8 周，主导平台与治理",
     time: "每周 10 小时以上",
-    route: "全书精读 + 三个递进作品 + 选型报告",
+    route: "全书精读 + 第 35–40 章 + 三个递进作品 + 选型报告",
     outcome: "参考架构、成本模型与团队规范",
     description: "适合 Tech Lead、AI 应用架构师，需要在模型、框架、平台、安全与团队协作之间做长期取舍。",
   },
@@ -139,7 +139,7 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="hero-sub">
-              34 章，打通 Harness、LangGraph、Deep Agents、Memory 与权限边界。
+              {BOOK_STATS.chapters} 章，打通 Harness、LangGraph、Deep Agents、Memory、权限边界与平台 / 桌面交付。
             </p>
             <div className="hero-ctas">
               <Link
@@ -237,9 +237,9 @@ export default function HomePage() {
 
         <section className="section curriculum-section" id="curriculum" aria-labelledby="curriculum-title">
           <div className="section-heading">
-            <h2 id="curriculum-title">八部分，三十四章，一条完整路径。</h2>
+            <h2 id="curriculum-title">{BOOK_STATS.parts} 个部分，{BOOK_STATS.chapters} 章，一条完整路径。</h2>
             <p>
-              从模型与工具的第一性原理，到课程全解、框架与 Harness，再到记忆、治理和架构面试。
+              从模型与工具的第一性原理，到课程全解、框架与 Harness，再到记忆、治理、架构面试与平台 / 桌面交付。
               你可以顺序读，也可以按问题跳读。
             </p>
           </div>
