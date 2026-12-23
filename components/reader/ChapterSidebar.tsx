@@ -37,7 +37,7 @@ export default function ChapterSidebar({
   const [openParts, setOpenParts] = useState<Set<string>>(
     () => new Set([currentChapter?.partId ?? "orientation"]),
   );
-  const activeRef = useRef<HTMLAnchorElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (currentChapter) {
@@ -52,11 +52,8 @@ export default function ChapterSidebar({
 
   useEffect(() => {
     if (!open) return;
-    const timer = window.setTimeout(() => {
-      activeRef.current?.scrollIntoView({ block: "nearest" });
-    }, 60);
-    return () => window.clearTimeout(timer);
-  }, [open, currentSlug]);
+    navRef.current?.scrollTo({ top: 0 });
+  }, [open]);
 
   const grouped = useMemo(
     () =>
@@ -125,7 +122,7 @@ export default function ChapterSidebar({
         </p>
       </div>
 
-      <nav className="sidebar-nav">
+      <nav ref={navRef} className="sidebar-nav">
         <ol className="sidebar-parts">
           {grouped.map(({ part, items }) => {
             const isOpen = openParts.has(part.id);
@@ -161,7 +158,6 @@ export default function ChapterSidebar({
                       return (
                         <li key={chapter.slug}>
                           <Link
-                            ref={active ? activeRef : undefined}
                             href={chapterPath(chapter.slug)}
                             className={`sidebar-chapter-link ${active ? "is-active" : ""}`}
                             aria-current={active ? "page" : undefined}
